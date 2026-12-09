@@ -1,6 +1,7 @@
+// TODO: Store the API's base URL in a constant
 const api_url = "https://matthew-dean-brown.github.io/lifechoices_api";
 
-// 1. Fetch all books using fetch() and .then()
+// TODO: Use fetch() with .then() to get all books and log them to the console
 fetch(api_url)
   .then((response) => {
     if (!response.ok) {
@@ -17,7 +18,7 @@ fetch(api_url)
     console.error("Could not load books right now. Please try again later.", error.message)
   })
 
-// 2. Fetch all books using async/await
+// TODO: Rewrite the same request as an async function using async/await
 async function allBooks() {
   try {
     const response = await fetch(api_url)
@@ -34,7 +35,9 @@ async function allBooks() {
   }
 }
 
-// 3. Fetch payload and find a single book by id
+// TODO: Fetch a single book by its id and log its title and year using a template literal
+// TODO: Check response.ok and throw an error if the request fails (test it with /books/999)
+// TODO: Wrap your requests in try...catch and log a friendly error message
 async function bookById(id) {
   try {
     const response = await fetch(api_url)
@@ -59,7 +62,7 @@ async function bookById(id) {
   }
 }
 
-// 4. Fetch authors and members concurrently using Promise.all()
+// TODO: Fetch the authors and the members at the same time using Promise.all()
 async function authorsAndMembers() {
   try {
     const [authorsResponse, membersResponse] = await Promise.all([
